@@ -1,5 +1,3 @@
-import { supabase } from '../lib/supabaseClient';
-
 // ── Types ──
 
 export interface CandlestickPoint {
@@ -51,27 +49,10 @@ export function getAvailableTickers(): string[] {
 
 // ── Quote Fetcher (used by useLiveStock) ──
 
-/**
- * Fetches current price quote. Tries Supabase Edge → Yahoo proxy → returns null.
- */
 export async function fetchQuote(ticker: string): Promise<QuoteData | null> {
-    // Layer 1: Supabase Edge Function
+    // Force entirely through Yahoo Finance via Free CORS Proxy to guarantee live, unfiltered data
     try {
-        const { data, error } = await supabase.functions.invoke('get-stock-quote', {
-            body: { ticker }
-        });
-
-        if (!error && data && data.price) {
-            console.log(`✅ [Quote] Supabase Edge: ${ticker} → ₹${data.price}`);
-            return data as QuoteData;
-        }
-    } catch (err) {
-        console.warn(`⚠️ [Quote] Supabase Edge failed for ${ticker}:`, err);
-    }
-
-    // Layer 2: Yahoo Finance via Vite proxy
-    try {
-        const url = `/yahoo-finance/v8/finance/chart/${ticker}?interval=1m&range=1d`;
+        const url = `https://corsproxy.io/?https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1m&range=1d`;
         const response = await fetch(url);
 
         if (response.ok) {
@@ -112,23 +93,9 @@ export async function fetchCandles(
     interval: string = '1d',
     range: string = '1mo'
 ): Promise<CandlestickPoint[] | null> {
-    // Layer 1: Supabase Edge Function
+    // Force entirely through Yahoo Finance via Free CORS Proxy
     try {
-        const { data, error } = await supabase.functions.invoke('get-stock-candles', {
-            body: { ticker, interval, range }
-        });
-
-        if (!error && data?.candles && data.candles.length > 0) {
-            console.log(`✅ [Candles] Supabase Edge: ${ticker} → ${data.candles.length} candles`);
-            return data.candles as CandlestickPoint[];
-        }
-    } catch (err) {
-        console.warn(`⚠️ [Candles] Supabase Edge failed for ${ticker}:`, err);
-    }
-
-    // Layer 2: Yahoo Finance via Vite proxy
-    try {
-        const url = `/yahoo-finance/v8/finance/chart/${ticker}?interval=${interval}&range=${range}`;
+        const url = `https://corsproxy.io/?https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=${interval}&range=${range}`;
         const response = await fetch(url);
 
         if (response.ok) {

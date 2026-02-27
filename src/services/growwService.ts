@@ -196,3 +196,33 @@ export const cancelOrder = async (orderId: string): Promise<OrderResponse> => {
         throw error;
     }
 };
+
+/**
+ * Fetches the real-time LTP and timestamp for a stock using the direct Groww quote endpoint.
+ */
+export const getLiveQuote = async (ticker: string) => {
+    // The Groww Live Price endpoint
+    const url = `https://groww.in/v1/api/stocks_data/v1/tr_live_prices/exchange/NSE/segment/CASH/${ticker}/latest`;
+
+    try {
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+                ...getHeaders()
+            }
+        });
+
+        if (!response.ok) throw new Error(`Failed to fetch live quote for ${ticker}`);
+
+        const data = await response.json();
+        const price = data?.price || data?.ltp || data?.tsInMillis?.ltp || data.lastTradeQty || data.close || 0;
+
+        return {
+            ltp: price,
+            timestamp: Date.now()
+        };
+    } catch (error) {
+        console.error(`[Groww API] Error fetching live quote for ${ticker}:`, error);
+        return null;
+    }
+};

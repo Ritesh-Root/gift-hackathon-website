@@ -10,6 +10,7 @@ import PortfolioPage from './pages/PortfolioPage';
 import AdvisorPage from './pages/AdvisorPage';
 import CommunityPage from './pages/CommunityPage';
 import LearnPage from './pages/LearnPage';
+import LiveChartPage from './pages/LiveChartPage';
 import './App.css';
 
 // Route guard — redirects to login if not authenticated
@@ -71,6 +72,7 @@ export default function App() {
           <Route path="portfolio" element={<PortfolioPage />} />
           <Route path="advisor" element={<AdvisorPage />} />
           <Route path="community" element={<CommunityPage />} />
+          <Route path="chart" element={<LiveChartPage />} />
         </Route>
 
         {/* Catch-all redirect */}

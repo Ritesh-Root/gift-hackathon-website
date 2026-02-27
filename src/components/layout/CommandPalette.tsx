@@ -150,7 +150,7 @@ export default function CommandPalette() {
             const raw = query.trim().toUpperCase();
             const ticker = raw.includes('.') ? raw : `${raw}.NS`;
             setResolvedTicker(ticker);
-        }, 600);
+        }, 300);
 
         return () => clearTimeout(timer);
     }, [query]);

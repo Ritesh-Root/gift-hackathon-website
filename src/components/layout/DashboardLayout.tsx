@@ -6,6 +6,7 @@ import './DashboardLayout.css';
 
 const NAV_ITEMS = [
     { path: '/dashboard', icon: '📊', label: 'Dashboard', end: true },
+    { path: '/dashboard/chart', icon: '📈', label: 'Live Chart' },
     { path: '/dashboard/learn', icon: '📚', label: 'Learn' },
     { path: '/dashboard/predict', icon: '🎯', label: 'Predict' },
     { path: '/dashboard/news', icon: '📰', label: 'News' },

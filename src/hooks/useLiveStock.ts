@@ -26,8 +26,8 @@ export interface LiveStockState {
 
 // ── Configuration ──
 
-const QUOTE_POLL_INTERVAL_MS = 7_000;   // ~7 seconds
-const CANDLE_POLL_INTERVAL_MS = 45_000; // ~45 seconds
+const QUOTE_POLL_INTERVAL_MS = 5_000;   // 5 seconds — aggressive live refresh
+const CANDLE_POLL_INTERVAL_MS = 15_000; // 15 seconds for OHLCV candles
 
 // ── Fallback helpers ──
 
@@ -64,7 +64,7 @@ function getFallbackCandles(ticker: string): CandlestickPoint[] | null {
 // ── Hook ──
 
 /**
- * Central hook for live stock data. Polls quote (every ~7s) and candles (every ~45s).
+ * Central hook for live stock data. Polls quote (every 5s) and candles (every 15s).
  * Returns transparent source status — never silently falls back to fake data.
  */
 export function useLiveStock(
